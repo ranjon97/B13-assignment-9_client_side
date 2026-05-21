@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ───────────────────────────────────────────────────── */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-brand: #059669;
+  --color-brand-hover: #047857;
+  color-scheme: light;
+}
+
+html.dark {
+  --color-bg: #0a0f1c;
+  --color-bg-subtle: #0f172a;
+  --color-surface: #111827;
+  --color-border: #1f2937;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-brand: #10b981;
+  --color-brand-hover: #34d399;
+  color-scheme: dark;
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Custom scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-bg-subtle); }
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+  border: 2px solid var(--color-bg-subtle);
+}
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; border-color: var(--color-bg-subtle); }
+
+/* ─── Reusable utility classes ────────────────────────────────────────── */
+@layer components {
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm
+           shadow-soft transition-all duration-200
+           hover:shadow-lg hover:-translate-y-0.5
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-white dark:bg-ink-800 hover:bg-ink-50 dark:hover:bg-ink-700
+           text-ink-900 dark:text-ink-100 font-medium text-sm
+           border border-ink-200 dark:border-ink-700
+           transition-all duration-200
+           hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl
+           text-ink-700 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-800
+           font-medium text-sm transition-colors duration-200;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl
+           bg-red-600 hover:bg-red-700 text-white font-medium text-sm
+           transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-ink-200 dark:border-ink-700
+           bg-white dark:bg-ink-900 text-ink-900 dark:text-ink-100
+           placeholder:text-ink-400 dark:placeholder:text-ink-500
+           focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white dark:bg-ink-900 rounded-2xl border border-ink-100 dark:border-ink-800
+           shadow-card transition-all duration-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full
+           text-xs font-medium;
+  }
+
+  .badge-brand {
+    @apply badge bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold tracking-tight text-ink-900 dark:text-ink-50;
+  }
+
+  .section-subtitle {
+    @apply mt-3 text-base md:text-lg text-ink-600 dark:text-ink-400 max-w-2xl;
+  }
+}
+
+/* ─── Gradient mesh background for hero ──────────────────────────────── */
+.hero-mesh {
+  background-image:
+    radial-gradient(at 20% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 30%, rgba(20, 184, 166, 0.12) 0px, transparent 50%),
+    radial-gradient(at 0% 80%, rgba(167, 243, 208, 0.18) 0px, transparent 50%);
+}
+
+.dark .hero-mesh {
+  background-image:
+    radial-gradient(at 20% 0%, rgba(16, 185, 129, 0.18) 0px, transparent 50%),
+    radial-gradient(at 80% 30%, rgba(20, 184, 166, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 80%, rgba(13, 148, 136, 0.18) 0px, transparent 50%);
+}
+
+/* ─── Image hover effect ─────────────────────────────────────────────── */
+.img-hover {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-hover:hover { transform: scale(1.05); }
+
+/* ─── Reduced motion ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
